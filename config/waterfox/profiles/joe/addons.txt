@@ -1,12 +1,16 @@
 # mozilla addons
 moz:bitwarden-password-manager
-moz:single-file
 moz:chameleon-ext
+moz:chesscom2lichess
 moz:darkreader
+moz:markdown-reader-ext
 moz:multi-account-containers
 moz:private-grammar-checker-harper
 moz:qwacky
+moz:return-youtube-dislikes
+moz:single-file
 moz:sponsorblock
+moz:steam-database
 moz:ublock-origin
 moz:unpaywall
 
