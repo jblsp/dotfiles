@@ -1,5 +1,10 @@
--- In Godot settings, set external editor to absolute path for nvim
--- set editor flags to: --server /home/joe/.cache/nvim/nvim-godot.pipe --remote-expr "nvim_command('e {file} | call cursor({line},{col})')"
+--[[
+Supporting plugin for using Neovim as an editor with Godot.
+
+In Godot settings, set external editor to absolute path for nvim
+set editor flags to: --server /home/joe/.cache/nvim/nvim-godot.pipe --remote-expr "nvim_command('e {file} | call cursor({line},{col})')"
+]]
+
 vim.api.nvim_create_autocmd({ "DirChanged", "VimEnter" }, {
   desc = "Autocmd to start a server when cwd is in a Godot project",
   callback = function()
