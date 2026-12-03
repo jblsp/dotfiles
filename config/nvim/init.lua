@@ -102,8 +102,6 @@ set("n", "<leader>bw", "<cmd>bw<cr>", { desc = "Wipeout buffer and close window"
 set("n", "<leader>br", "<cmd>e!<cr>", { desc = "Reload buffer" })
 
 -- tabs
-set("n", "[t", "<cmd>tabprev<cr>", { desc = "Previous tab" })
-set("n", "]t", "<cmd>tabnext<cr>", { desc = "Next tab" })
 set("n", "<leader>td", "<cmd>tabclose<cr>", { desc = "Close tab" })
 set("n", "<leader>to", "<cmd>tabonly<cr>", { desc = "Close other tabs" })
 set("n", "<leader>tn", "<cmd>tabnew<cr>", { desc = "New tab" })
@@ -154,6 +152,7 @@ set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Toggle Undotree" })
 
 -- Load Plugins
 packhandler.setup({
+  -- { "gh:mason-org/mason.nvim", enabled = not vim.tbl_contains({ "nixos" }, util.get_os_identifier()) },
   { "cb:mfussenegger/nvim-jdtls" },
   { "gh:alker0/chezmoi.vim" },
   { "gh:folke/tokyonight.nvim" },
@@ -161,8 +160,8 @@ packhandler.setup({
   { "gh:ibhagwan/fzf-lua" },
   { "gh:j-hui/fidget.nvim", ver = "*" },
   { "gh:lewis6991/gitsigns.nvim", ver = "*" },
-  -- { "gh:mason-org/mason.nvim", enabled = not vim.tbl_contains({ "nixos" }, util.get_os_identifier()) },
   { "gh:neovim/nvim-lspconfig", ver = "*" },
+  { "gh:nvim-lualine/lualine.nvim" },
   { "gh:nvim-mini/mini.icons", call_setup = true },
   { "gh:nvim-mini/mini.move", ver = "*", call_setup = true },
   { "gh:nvim-mini/mini.splitjoin", ver = "*", call_setup = true },

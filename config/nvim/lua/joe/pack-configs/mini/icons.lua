@@ -7,5 +7,6 @@ return function()
         ["init.lua"] = { glyph = glyph, hl = hl },
       },
     })
+    icons.mock_nvim_web_devicons()
   end
 end
