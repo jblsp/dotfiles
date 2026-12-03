@@ -1,6 +1,37 @@
 local group = vim.api.nvim_create_augroup("joe/dir-config", { clear = true })
 local icon_ns = vim.api.nvim_create_namespace("joe/dir-icons")
 
+local function refresh(buf)
+  if vim.bo[buf].filetype == "directory" and vim.b[buf].nvim_dir then
+    require("nvim.dir")._reload(buf)
+  end
+end
+
+local refresh_pending = false
+vim.api.nvim_create_autocmd({ "BufEnter", "CmdlineLeave", "SafeState" }, {
+  desc = "Refresh directory listings on entry and after commands",
+  group = group,
+  nested = true,
+  callback = function(args)
+    if args.event == "CmdlineLeave" then
+      if args.match == ":" and not vim.v.event.abort then
+        refresh_pending = true
+      end
+    elseif args.event == "BufEnter" then
+      refresh(args.buf)
+    elseif refresh_pending then
+      refresh_pending = false
+      local seen = {}
+      for _, buf in ipairs(vim.fn.tabpagebuflist()) do
+        if not seen[buf] then
+          seen[buf] = true
+          refresh(buf)
+        end
+      end
+    end
+  end,
+})
+
 vim.api.nvim_create_autocmd("User", {
   desc = "Filter directory listings",
   group = group,
