@@ -3,6 +3,21 @@ local util = require("joe.util")
 return function()
   local fzf = require("fzf-lua")
 
+  -- HACK: The picker buffer does not inherit dir.lua's buffer-local cwd.
+  for _, name in ipairs({ "files", "grep", "grep_cword", "live_grep" }) do
+    local picker = fzf[name]
+    fzf.register_extension(name, function(opts)
+      local cwd = vim.fn.getcwd()
+      if cwd ~= vim.fn.getcwd(0) then
+        if type(opts) == "function" then
+          opts = opts()
+        end
+        opts = vim.tbl_extend("keep", opts or {}, { cwd = cwd })
+      end
+      return picker(opts)
+    end, fzf.defaults[name], true)
+  end
+
   local map = util.mapper("fzf")
 
   map("<leader>sh", fzf.help_tags, "Search help")
