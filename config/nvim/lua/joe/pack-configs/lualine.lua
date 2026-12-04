@@ -43,6 +43,8 @@ return function()
     end
   end
 
+  vim.o.showmode = false
+
   lualine.setup({
     options = {
       component_separators = { left = "|", right = "|" },
