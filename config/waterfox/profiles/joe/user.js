@@ -37,3 +37,6 @@ user_pref("browser.urlbar.suggest.trending", false);
 
 // Scrolling
 user_pref("apz.overscroll.enabled", false);
+
+// Diable reader view
+user_pref("reader.parse-on-load.enabled", false);
