@@ -1,5 +1,5 @@
-# Configuration options for dotfiles. can be overridden locally in mise.local.toml
+# This file contains configuration options for everything mise-managed in this repository. can be overridden locally in mise.local.toml
 
 [vars]
-work_machine = "false"
-gecko_addons = "true"
+work_machine = "false"  # Determines which git identity and ssh key are used by default
+gecko_addons = "true"  # Install browser addons

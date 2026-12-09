@@ -40,6 +40,6 @@ lazygit = "latest"
 
 # Terminal tools
 herdr = "latest"
+neovim = "nightly"
 oh-my-posh = "31"
 zmx = "latest"
-neovim = "nightly"

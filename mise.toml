@@ -1,7 +1,7 @@
 # Dotfiles repository mise configuration
 # https://github.com/jblsp/dotfiles
 
-include = ["./options.toml", "./config/macos/defaults.toml"]
+include = ["./options.toml", "./macos.toml", "./packages.toml"]
 
 [tools]
 "pypi:keyring" = "25"

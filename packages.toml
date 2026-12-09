@@ -1,0 +1,3 @@
+[bootstrap.packages]
+"brew:lazydocker" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
