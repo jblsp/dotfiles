@@ -12,6 +12,7 @@ fi
 
 # Default programs
 export EDITOR="nvim"
+export VISUAL="$EDITOR"
 export MANPAGER="nvim +Man!"
 
 # zsh
