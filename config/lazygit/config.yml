@@ -2,6 +2,11 @@ gui:
   showBottomLine: false
 promptToReturnFromSubprocess: false
 customCommands:
+  - key: "g"
+    context: "files"
+    description: "Draft commit message with Codex"
+    output: terminal
+    command: 'config_dir=$(lazygit --print-config-dir) && bash "$config_dir/ai-commit.bash"'
   - key: "M"
     command: "git mergetool {{ .SelectedFile.Name }}"
     context: "files"
