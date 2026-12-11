@@ -4,9 +4,21 @@ promptToReturnFromSubprocess: false
 customCommands:
   - key: "g"
     context: "files"
-    description: "Draft commit message with Codex"
+    description: "Draft commit message"
     output: terminal
-    command: 'config_dir=$(lazygit --print-config-dir) && bash "$config_dir/ai-commit.bash"'
+    prompts:
+      - type: menu
+        title: "Choose a commit message provider"
+        key: Provider
+        options:
+          - name: Codex
+            value: codex
+            key: "1"
+          - name: Claude
+            value: claude
+            key: "2"
+    command: >-
+      config_dir=$(lazygit --print-config-dir) && bash "$config_dir/ai-commit.bash" {{.Form.Provider | quote}}
   - key: "M"
     command: "git mergetool {{ .SelectedFile.Name }}"
     context: "files"
