@@ -1,7 +1,7 @@
 # Dotfiles repository mise configuration
 # https://github.com/jblsp/dotfiles
 
-include = ["./options.toml", "./macos.toml", "./packages.toml"]
+include = ["./options.toml", "./packages.toml", "{% if os() == 'macos' %}./macos.toml{% else %}./options.toml{% endif %}"]
 
 [tools]
 "pypi:keyring" = "25"
@@ -67,6 +67,45 @@ python3 "{{ vars.dotfiles_root }}/scripts/gecko-addons.py"
 "~/.zsh_history" = { mode = "absent" }
 "~/.zlogin" = { mode = "absent" }
 "~/.zlogout" = { mode = "absent" }
+
+[settings]
+dotfiles.root = "."
+
+[dotfile_groups.helium-macos]
+root = "config/helium"
+target = "~/Library/Application Support/net.imput.helium"
+exclude = ["*.json", "extensions"]
+
+[dotfile_groups.helium-macos.entries."~/Library/Application Support/net.imput.helium/Local State/shared"]
+source = "local-state.json"
+merge = true
+format = "json"
+permissions = "600"
+
+[dotfile_groups.helium-macos.entries."~/Library/Application Support/net.imput.helium/Default/Preferences/shared"]
+source = "preferences.json"
+merge = true
+format = "json"
+permissions = "600"
+
+[dotfile_groups.helium]
+root = "config/helium"
+target = "~/.config/net.imput.helium/Default"
+exclude = ["*.json", "extensions"]
+
+[dotfile_groups.helium.entries."~/.config/net.imput.helium/Default/Preferences/shared"]
+source = "preferences.json"
+merge = true
+format = "json"
+permissions = "600"
+
+[dotfiles."helium/extensions"]
+source = "config/helium/extensions"
+mode = "copy"
+variants = [
+  { os = "macos", target = "~/Library/Application Support/net.imput.helium/External Extensions" },
+  { default = true, target = "~/.config/net.imput.helium/External Extensions" },
+]
 
 [dotfiles.waterfox]
 source = "config/waterfox"

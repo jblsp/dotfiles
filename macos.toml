@@ -1,3 +1,6 @@
+[bootstrap]
+dotfile_groups = ["helium-macos"]
+
 # MacOS defaults, managed by mise
 
 [bootstrap.hooks]

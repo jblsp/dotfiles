@@ -3,3 +3,6 @@
 [vars]
 work_machine = "false"  # Determines which git identity and ssh key are used by default
 gecko_addons = "true"  # Install browser addons
+
+[bootstrap]
+dotfile_groups = ["helium"]
