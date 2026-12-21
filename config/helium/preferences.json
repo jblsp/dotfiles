@@ -2,5 +2,6 @@
   "helium": {
     "browser": { "layout": 2 },
     "omnibox": { "autocomplete": { "history_enabled": false } }
-  }
+  },
+  "ntp": { "shortcust_visible": false }
 }
