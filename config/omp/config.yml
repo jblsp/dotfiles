@@ -2,6 +2,11 @@ symbolPreset: nerd
 composer:
   shape: pi
   bar: [mode, path, git, pr, usage, collab, stream, cost]
+  providerIcon: true
 statusLine:
   preset: custom
   rightSegments: [session_name, usage, token_total, cost, context_pct]
+tui:
+  screen: fullscreen
+dev:
+  autoqaConsent: denied
