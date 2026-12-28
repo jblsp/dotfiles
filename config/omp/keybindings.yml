@@ -1,0 +1,6 @@
+tui.select.down: [Down, Ctrl+N, Ctrl+J]
+tui.select.up: [Up, Ctrl+P, Ctrl+K]
+tui.select.cancel: [Escape, Ctrl+C, Ctrl+G]
+tui.editor.deleteCharBackward: [Backspace, Ctrl+H]
+tui.editor.deleteToLineEnd: Ctrl+Alt+K
+app.model.cycleForward: Ctrl+Alt+P

@@ -45,6 +45,8 @@ python3 "{{ vars.dotfiles_root }}/scripts/gecko-addons.py"
 "~/.config/mise/" = { source = "config/mise", mode = "symlink-each" }
 "~/.config/npm" = { source = "config/npm" }
 "~/.config/nvim" = { source = "config/nvim" }
+"~/.omp/agent/config.yml/shared" = { source = "config/omp/config.yml", merge = true }
+"~/.omp/agent/keybindings.yml/shared" = { source = "config/omp/keybindings.yml", merge = true }
 "~/.config/opencode" = { source = "config/opencode", mode = "symlink-each" }
 "~/.config/rex/init.lua" = { source = "config/rex/init.lua", mode = "symlink" }
 "~/.config/tmux" = { source = "config/tmux" }
