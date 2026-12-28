@@ -7,7 +7,7 @@ customCommands:
     description: "Draft commit message"
     output: terminal
     command: >-
-      config_dir=$(lazygit --print-config-dir) && bash "$config_dir/ai-commit.bash"
+      config_dir=$(lazygit --print-config-dir) && python3 "$config_dir/ai-commit.py"
   - key: "M"
     command: "git mergetool {{ .SelectedFile.Name }}"
     context: "files"
