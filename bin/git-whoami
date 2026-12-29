@@ -1,0 +1,45 @@
+#!/usr/bin/env zsh
+
+set -e
+
+author=$(git var GIT_AUTHOR_IDENT)
+committer=$(git var GIT_COMMITTER_IDENT)
+# Drop the timestamp and timezone.
+author=${author% * *}
+committer=${committer% * *}
+
+key=$(git config --default 'not configured' --get user.signingKey)
+ssh_command=$(git config --default '' --get core.sshCommand)
+
+printf 'Author: %s\n' "$author"
+if [[ "$committer" != "$author" ]]; then
+  printf 'Committer: %s\n' "$committer"
+fi
+printf 'Signing key: %s\n' "$key"
+
+# Split shell words and remove quotes without executing the configured command.
+args=("${(@Q)${(z)ssh_command}}")
+while (( $#args )); do
+  arg=$args[1]
+  shift args
+  case $arg in
+    -i|-o)
+      (( $#args )) || break
+      arg+=$args[1]
+      shift args
+      ;;
+  esac
+  case $arg in
+    -i?*) identity=${arg#-i} ;;
+    -o*)
+      option=${arg#-o}
+      [[ $option =~ '^[Ii]dentity[Ff]ile[=[:space:]]+(.+)$' ]] || continue
+      identity=$match[1]
+      ;;
+    *) continue ;;
+  esac
+  if [[ $identity == '$HOME/'* ]]; then
+    identity="~/${identity#*/}"
+  fi
+  printf 'SSH identity: %s\n' "$identity"
+done

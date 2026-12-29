@@ -12,6 +12,7 @@
 	defaultBranch = main
 [tag]
 	sort = version:refname
+	gpgSign = true
 [fetch]
 	prune = true
 	pruneTags = true
