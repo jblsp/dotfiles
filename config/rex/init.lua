@@ -22,5 +22,3 @@ rex.action{
     })
   end,
 }
-
-rex.bind("shift+cmd+l", "lazygit_popup")
