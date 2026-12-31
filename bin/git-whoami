@@ -1,45 +1,49 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env python3
 
-set -e
+import re
+import shlex
+import subprocess
 
-author=$(git var GIT_AUTHOR_IDENT)
-committer=$(git var GIT_COMMITTER_IDENT)
+
+def git(*args):
+    try:
+        return subprocess.check_output(["git", *args], text=True).rstrip("\n")
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(error.returncode)
+
+
+def ssh_identities(command):
+    args = iter(shlex.split(command))
+    for arg in args:
+        if arg in ("-i", "-o"):
+            arg += next(args, "")
+
+        if arg.startswith("-i") and len(arg) > 2:
+            identity = arg[2:]
+        elif arg.startswith("-o"):
+            match = re.fullmatch(r"IdentityFile[=\s]+(.+)", arg[2:], re.IGNORECASE)
+            if not match:
+                continue
+            identity = match[1]
+        else:
+            continue
+
+        yield re.sub(r"^\$HOME/", "~/", identity)
+
+
 # Drop the timestamp and timezone.
-author=${author% * *}
-committer=${committer% * *}
+author = git("var", "GIT_AUTHOR_IDENT").rsplit(" ", 2)[0]
+committer = git("var", "GIT_COMMITTER_IDENT").rsplit(" ", 2)[0]
+key = git("config", "--default", "not configured", "--get", "user.signingKey")
+ssh_command = git("config", "--default", "", "--get", "core.sshCommand")
 
-key=$(git config --default 'not configured' --get user.signingKey)
-ssh_command=$(git config --default '' --get core.sshCommand)
+print(f"Author: {author}")
+if committer != author:
+    print(f"Committer: {committer}")
+print(f"Signing key: {key}")
 
-printf 'Author: %s\n' "$author"
-if [[ "$committer" != "$author" ]]; then
-  printf 'Committer: %s\n' "$committer"
-fi
-printf 'Signing key: %s\n' "$key"
-
-# Split shell words and remove quotes without executing the configured command.
-args=("${(@Q)${(z)ssh_command}}")
-while (( $#args )); do
-  arg=$args[1]
-  shift args
-  case $arg in
-    -i|-o)
-      (( $#args )) || break
-      arg+=$args[1]
-      shift args
-      ;;
-  esac
-  case $arg in
-    -i?*) identity=${arg#-i} ;;
-    -o*)
-      option=${arg#-o}
-      [[ $option =~ '^[Ii]dentity[Ff]ile[=[:space:]]+(.+)$' ]] || continue
-      identity=$match[1]
-      ;;
-    *) continue ;;
-  esac
-  if [[ $identity == '$HOME/'* ]]; then
-    identity="~/${identity#*/}"
-  fi
-  printf 'SSH identity: %s\n' "$identity"
-done
+try:
+    for identity in ssh_identities(ssh_command):
+        print(f"SSH identity: {identity}")
+except ValueError as error:
+    raise SystemExit(f"Invalid core.sshCommand: {error}")
