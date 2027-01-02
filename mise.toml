@@ -50,7 +50,6 @@ python3 "{{ vars.dotfiles_root }}/scripts/gecko-addons.py"
 "~/.config/opencode" = { source = "config/opencode", mode = "symlink-each" }
 "~/.config/rex/init.lua" = { source = "config/rex/init.lua", mode = "symlink" }
 "~/.config/tmux" = { source = "config/tmux" }
-"~/.config/worktrunk" = { source = "config/worktrunk", mode = "symlink-each" }
 "~/.config/yazi" = { source = "config/yazi", mode = "symlink-each" }
 "~/.config/zsh/.zsh_plugins.txt" = { source = "config/zsh/zsh_plugins.txt", mode = "symlink" }
 "~/.config/zsh/.zshenv" = { source = "config/zsh/zshenv", mode = "symlink" }
