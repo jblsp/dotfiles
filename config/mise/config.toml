@@ -37,6 +37,7 @@ stylua = "latest"
 # Git tools
 delta = "latest"
 lazygit = "latest"
+worktrunk = "latest"
 
 # Terminal tools
 herdr = "latest"
