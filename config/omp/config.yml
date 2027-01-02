@@ -1,11 +1,19 @@
 symbolPreset: nerd
 composer:
   shape: pi
-  bar: [mode, path, git, pr, usage, collab, stream, cost]
+  bar: [mode, path, git]
   providerIcon: true
 statusLine:
   preset: custom
-  rightSegments: [session_name, usage, token_total, cost, context_pct]
+  separator: dot
+  leftSegments: [model, mode, path, git]
+  rightSegments: [session_name, usage, token_total, token_rate, cost, context_pct]
+  segmentOptions:
+    path: { abbreviate: true, maxLength: 32, stripWorkPrefix: true }
+    git: { showBranch: true, showStaged: false, showUnstaged: false, showUntracked: true }
+theme:
+  dark: titanium-clean
+  light: light
 tui:
   screen: fullscreen
 dev:
